@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rachunek z napiwkiem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link id="tryb" rel="stylesheet" href="style-light.css">
+
+    <script>
+        function mode(){
+            const link = document.getElementById("tryb");
+            const current = link.getAttribute("href");
+
+            if (current === "style-light.css") {
+                link.setAttribute("href", "style-night.css");
+            } else {
+                link.setAttribute ("href", "style-light.css");
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="top">
+            <h1>Rachunek z napiwkiem</h1>
+            <p>podziel się rachunkiem</p>
+        </div>
+        <div class="bottom">
+            <label for="price">Kwota do zapłaty</label>
+            <input type="number" id="price">
+
+            <label for="people">Ilość osób</label>
+            <input type="number" id="people">
+
+            <label for="tip">Napiwek</label>
+            <select id="tip">
+                <option value="0" disabled selected>- wybierz napiwek -</option>
+                <option value="0.05">5%</option>
+                <option value="0.1">10%</option>
+                <option value="0.15">15%</option>
+                <option value="0.2">20%</option>
+            </select>
+            
+            <label for="rabat">Kod Rabatowy</label>
+            <input type="text" id="rabat">
+            <p id="rabatinf"></p>
+            <p id="osczendzanieinf"></p>
+
+            <button class="count">Oblicz</button>
+            <p class="error"></p>
+            <p class="cost-info">Powinniście się złożyć po <span class="cost"></span>zł! :)</p>
+
+            <button onclick="mode()" class="visibility">Tryb jasności</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
